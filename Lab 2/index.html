@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Faster - tech accessories. A responsive e-commerce homepage with a JavaScript hamburger menu.">
+  <title>Faster | Accessories</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container nav-container">
+      <a class="brand" href="#home">Faster</a>
+
+      <nav class="site-nav" aria-label="Main navigation">
+        <ul id="main-menu">
+          <li><a class="active" href="#home">Home</a></li>
+          <li><a href="#products">Shop</a></li>
+          <li><a href="#categories">Categories</a></li>
+          <li><a href="#newsletter">Newsletter</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <a class="cart-link" href="#cart">Cart</a>
+      <button type="button" class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="main-menu">&#9776;</button>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="container">
+        <h1>We Power Your Digital Lifestyle.</h1>
+        <p>Stands, keyboards, chargers and more for study, work or play.</p>
+      </div>
+    </section>
+
+    <section class="container block" id="products">
+      <h2>Featured products</h2>
+      <div class="product-grid">
+        <article class="product-card">
+          <div class="thumb" aria-hidden="true">H</div>
+          <div class="card-details">
+            <h3 class="product-name">Headphone Gen 2</h3>
+            <p class="product-price">Rs. 3,499</p>
+            <button type="button" class="btn btn-cart">Add to Cart</button>
+          </div>
+        </article>
+        <article class="product-card">
+          <div class="thumb" aria-hidden="true">W</div>
+          <div class="card-details">
+            <h3 class="product-name">Smart Watch</h3>
+            <p class="product-price">Rs. 1,899</p>
+            <button type="button" class="btn btn-cart">Add to Cart</button>
+          </div>
+        </article>
+        <article class="product-card">
+          <div class="thumb" aria-hidden="true">K</div>
+          <div class="card-details">
+            <h3 class="product-name">Keyboard</h3>
+            <p class="product-price">Rs. 3,200</p>
+            <button type="button" class="btn btn-cart">Add to Cart</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="container block" id="categories">
+      <h2>Shop by category</h2>
+      <ul class="chips">
+        <li><a href="#audio">Audio</a></li>
+        <li><a href="#wearables">Wearables</a></li>
+        <li><a href="#keyboards-mice">Keyboards &amp; Mice</a></li>
+        <li><a href="#power">Power &amp; Chargers</a></li>
+        <li><a href="#monitors">Monitors</a></li>
+      </ul>
+    </section>
+
+    <section class="container block" id="newsletter">
+      <h2>Subscribe to our newsletter</h2>
+      <p class="muted">Get deals and new arrivals straight to your inbox.</p>
+      <form action="#" method="post" class="newsletter-form">
+        <label for="email">Email address</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com" required>
+        <button type="submit" class="btn btn-cart">Subscribe</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <nav aria-label="Shop links">
+          <h2>Shop</h2>
+          <ul>
+            <li><a href="#products">All products</a></li>
+            <li><a href="#deals">Deals</a></li>
+            <li><a href="#new-arrivals">New arrivals</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Help links">
+          <h2>Help</h2>
+          <ul>
+            <li><a href="#delivery">Delivery</a></li>
+            <li><a href="#returns">Returns</a></li>
+            <li><a href="#contact-us">Contact us</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Company links">
+          <h2>Company</h2>
+          <ul>
+            <li><a href="#about">About Faster</a></li>
+            <li><a href="#privacy">Privacy policy</a></li>
+            <li><a href="#terms">Terms of service</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="footer-bottom">&copy; 2026 FASTER. Lahore, Pakistan.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
