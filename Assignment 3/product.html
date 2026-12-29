@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Product Details | FASTER</title>
+  <link rel="icon" type="image/x-icon" href="images/logo.jpeg">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/product.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-container">
+      <a class="brand" href="index.html">FASTER</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#products">Shop</a></li>
+          <li><a class="active" href="product.html?id=p1">Featured</a></li>
+          <li><a href="cart.html">Checkout</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a class="cart-link" href="cart.html">Cart <span class="cart-badge" data-cart-count>0</span></a>
+        <button type="button" class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container page-content">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#products">Shop</a></li>
+        <li id="breadcrumb-name">Product</li>
+      </ol>
+    </nav>
+
+    <div id="detail-container">
+      <p class="status-note">Loading product details...</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2>FASTER</h2>
+          <p>Everyday tech accessories for your desk and bag. Free delivery on orders Rs. 5,000 and above.</p>
+        </div>
+        <nav aria-label="Shop links">
+          <h2>Shop</h2>
+          <ul>
+            <li><a href="index.html#products">All products</a></li>
+            <li><a href="cart.html">Your cart</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2>Visit</h2>
+          <address>163 Main Street<br>Lahore, Pakistan<br>info@faster.com</address>
+        </div>
+      </div>
+      <p class="footer-bottom">&copy; 2026 FASTER &middot; Ahmad Akhtar (FA24-BCS-061)</p>
+    </div>
+  </footer>
+</body>
+</html>
