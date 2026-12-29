@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 4 — Fetching Products from API | FA24-BCS-061</title>
+  <link rel="icon" href="data:,">
+  <style>
+    :root {
+      --accent: hsl(210, 70%, 45%);
+      --accent-dark: hsl(210, 70%, 35%);
+      --ink: #1b2430;
+      --muted: #5d6877;
+      --paper: #f4f6f8;
+      --line: #dde2e8;
+      --white: #ffffff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.5;
+    }
+
+    header {
+      background: var(--white);
+      border-bottom: 1px solid var(--line);
+      padding: 1.1rem 1.5rem;
+    }
+
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.45rem;
+    }
+
+    header p {
+      margin: 0.25rem 0 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    main {
+      padding: 2rem 1.5rem;
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .status {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .badge-ok { background: #dcfce7; color: #166534; }
+    .badge-out { background: #fee2e2; color: #991b1b; }
+
+    .btn {
+      padding: 0.5rem 0.95rem;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: var(--white);
+      border-radius: 0.4rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .btn:hover { background: var(--accent-dark); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 0.7rem;
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .cat {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent-dark);
+      font-weight: 700;
+    }
+
+    .card h2 {
+      margin: 0;
+      font-size: 1.05rem;
+    }
+
+    .desc {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+      flex: 1;
+    }
+
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0.5rem;
+      padding-top: 0.55rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .price {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .error {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+      padding: 1rem;
+      border-radius: 0.5rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>FASTER Products — Live from <code>GET /api/products</code></h1>
+      <p>Ahmad Akhtar &middot; FA24-BCS-061 &middot; Lab 4: Your First API Endpoint</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="toolbar">
+      <p id="status" class="status">Loading products from API...</p>
+      <button type="button" id="reload-btn" class="btn">Reload from API</button>
+    </div>
+
+    <section id="products-grid" class="grid" aria-live="polite"></section>
+  </main>
+
+  <footer>
+    &copy; 2026 Ahmad Akhtar (FA24-BCS-061) &middot; CSC336 Web Technologies &middot; Lab 4
+  </footer>
+
+  <script>
+    const API_URL =
+      window.location.protocol === "file:"
+        ? "http://localhost:5000/api/products"
+        : "/api/products";
+
+    const statusEl = document.getElementById("status");
+    const gridEl = document.getElementById("products-grid");
+    const reloadBtn = document.getElementById("reload-btn");
+
+    async function loadProducts() {
+      statusEl.textContent = `Fetching ${API_URL} ...`;
+      gridEl.innerHTML = "";
+
+      try {
+        const res = await fetch(API_URL);
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}: ${res.statusText}`);
+        }
+        const products = await res.json();
+
+        statusEl.textContent = `Loaded ${products.length} products (HTTP ${res.status} OK) from ${API_URL}`;
+
+        products.forEach((product) => {
+          const card = document.createElement("article");
+          card.className = "card";
+
+          const badgeClass = product.inStock ? "badge-ok" : "badge-out";
+          const badgeText = product.inStock ? "In Stock" : "Out of Stock";
+
+          card.innerHTML = `
+            <span class="cat"></span>
+            <h2></h2>
+            <p class="desc"></p>
+            <div class="price-row">
+              <span class="price"></span>
+              <span class="badge ${badgeClass}">${badgeText}</span>
+            </div>
+          `;
+
+          card.querySelector(".cat").textContent = product.category;
+          card.querySelector("h2").textContent = product.name;
+          card.querySelector(".desc").textContent = product.description;
+          card.querySelector(".price").textContent =
+            `Rs. ${Number(product.price).toLocaleString("en-PK")}`;
+
+          gridEl.appendChild(card);
+        });
+      } catch (err) {
+        statusEl.textContent = "Failed to load products.";
+        const box = document.createElement("div");
+        box.className = "error";
+        box.textContent = `Could not fetch ${API_URL}: ${err.message}. Make sure the Express server is running (npm start).`;
+        gridEl.appendChild(box);
+      }
+    }
+
+    reloadBtn.addEventListener("click", loadProducts);
+    loadProducts();
+  </script>
+</body>
+</html>
