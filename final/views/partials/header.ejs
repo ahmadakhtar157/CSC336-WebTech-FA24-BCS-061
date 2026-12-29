@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= typeof title !== 'undefined' && title ? title + ' | FASTER' : 'FASTER | Accessories' %></title>
+  <link rel="icon" type="image/x-icon" href="/images/logo.jpeg">
+  <link rel="stylesheet" href="/css/variables.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/header.css">
+  <link rel="stylesheet" href="/css/hero.css">
+  <link rel="stylesheet" href="/css/products.css">
+  <link rel="stylesheet" href="/css/buttons.css">
+  <link rel="stylesheet" href="/css/product-detail.css">
+  <link rel="stylesheet" href="/css/footer.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container nav-container">
+      <a class="brand" href="/">FASTER</a>
+      <nav class="site-nav">
+        <ul>
+          <li><a class="<%= typeof activePage !== 'undefined' && activePage === 'home' ? 'active' : '' %>" href="/">Home</a></li>
+          <li><a class="<%= typeof activePage !== 'undefined' && activePage === 'shop' ? 'active' : '' %>" href="/#products">Shop</a></li>
+          <li><a href="#footer">Contact</a></li>
+        </ul>
+      </nav>
+      <a class="cart-link" href="/cart">Cart</a>
+    </div>
+  </header>
