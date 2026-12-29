@@ -18,6 +18,20 @@ app.use(express.static(path.join(__dirname, 'public')));
 // Routes
 app.use('/', productRoutes);
 
+// Catch-all 404 handler
+app.use((req, res) => {
+  res.status(404).render('404', {
+    heading: 'Page not found',
+    message: 'The page you are looking for does not exist or may have been moved.'
+  });
+});
+
+// Global error handler (4 parameters, registered last)
+app.use((err, req, res, next) => {
+  console.error('Server error:', err);
+  res.status(500).render('500');
+});
+
 async function startServer() {
   if (!MONGO_URI) {
     console.error('Failed to connect to MongoDB: MONGO_URI is not set in .env');

@@ -1,0 +1,12 @@
+<%- include('partials/header', { title: 'Not Found', activePage: '' }) %>
+
+  <main class="container page-content">
+    <section class="error-page">
+      <p class="error-code">404</p>
+      <h1><%= typeof heading !== 'undefined' ? heading : 'Page not found' %></h1>
+      <p><%= typeof message !== 'undefined' ? message : 'The page you are looking for does not exist or may have been moved.' %></p>
+      <a class="btn btn-cart" href="/">Back to Shop</a>
+    </section>
+  </main>
+
+<%- include('partials/footer') %>

@@ -1,4 +1,4 @@
-<%- include('partials/header', { title: 'Product Details', activePage: 'shop' }) %>
+<%- include('partials/header', { title: product.name, activePage: 'shop' }) %>
 
   <main class="container page-content">
 
@@ -6,26 +6,36 @@
       <ol>
         <li><a href="/">Home</a></li>
         <li><a href="/#products">Shop</a></li>
-        <li class="active">Headphone Gen 2</li>
+        <li class="active"><%= product.name %></li>
       </ol>
     </nav>
 
     <article class="product-detail">
       <div class="product-image">
-        <img src="/images/3.jpg" alt="Headphone Gen 2" loading="lazy">
+        <img src="<%= product.image || '/images/1.jpg' %>" alt="<%= product.name %>" loading="lazy">
       </div>
 
       <div class="product-info">
-        <h1>Headphone Gen 2</h1>
-        <p class="detail-price">Rs. 3,499.00</p>
-        <p>Experience crystal-clear sound with our latest headphones. Featuring active noise cancellation and a comfortable fit for extended listening sessions.</p>
+        <p class="product-category"><%= product.category %></p>
+        <h1><%= product.name %></h1>
+        <p class="detail-price">Rs. <%= Number(product.price).toFixed(2) %></p>
+
+        <% if (product.stock > 0) { %>
+          <p class="stock-badge in-stock">In stock</p>
+        <% } else { %>
+          <p class="stock-badge out-of-stock">Out of stock</p>
+        <% } %>
+
+        <p><%= product.description %></p>
 
         <div class="qty-row">
           <div class="qty-group">
             <label for="qty">Quantity</label>
-            <input type="number" id="qty" name="qty" min="1" max="10" value="1">
+            <input type="number" id="qty" name="qty" min="1" max="<%= product.stock > 0 ? product.stock : 1 %>" value="1" <%= product.stock <= 0 ? 'disabled' : '' %>>
           </div>
-          <button type="button" class="btn btn-cart">Add to Cart</button>
+          <button type="button" class="btn btn-cart" <%= product.stock <= 0 ? 'disabled' : '' %>>
+            <%= product.stock > 0 ? 'Add to Cart' : 'Out of Stock' %>
+          </button>
         </div>
       </div>
     </article>

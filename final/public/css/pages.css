@@ -1,0 +1,95 @@
+/* ===== Shared Page States (Empty, Badges, Errors) ===== */
+
+.empty-state {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  padding: 3rem 1.5rem;
+  text-align: center;
+  color: var(--muted);
+}
+
+.empty-state h2,
+.empty-state p {
+  margin: 0 0 1rem 0;
+}
+
+.empty-state p:last-child {
+  margin-bottom: 0;
+}
+
+.product-category {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin: 0 0 0.5rem 0;
+}
+
+.stock-badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin: 0 0 1rem 0;
+}
+
+.stock-badge.in-stock {
+  background: #e6f4ea;
+  color: #137333;
+}
+
+.stock-badge.out-of-stock {
+  background: #fce8e6;
+  color: #b3261e;
+}
+
+.error-page {
+  max-width: 36rem;
+  margin: 4rem auto;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  padding: 3rem 2rem;
+  text-align: center;
+}
+
+.error-code {
+  font-size: 3.5rem;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1;
+  margin: 0 0 0.75rem 0;
+}
+
+.error-page h1 {
+  font-size: 1.75rem;
+  margin: 0 0 0.75rem 0;
+}
+
+.error-page p {
+  color: var(--muted);
+  margin: 0 0 1.75rem 0;
+}
+
+.error-page .btn-cart {
+  width: auto;
+  text-decoration: none;
+}
+
+/* Form wrapper inside product card */
+.card-form {
+  margin-top: auto;
+}
+
+.btn:disabled {
+  background: #9aa5b4;
+  cursor: not-allowed;
+}
+
+.btn:disabled:hover {
+  background: #9aa5b4;
+}
