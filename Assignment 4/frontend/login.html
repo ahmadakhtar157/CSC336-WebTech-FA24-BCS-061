@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login | FASTER</title>
+  <link rel="icon" type="image/x-icon" href="images/logo.jpeg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-container">
+      <a class="brand" href="index.html">FASTER</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="cart.html">Cart &amp; Orders</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-outline btn-sm" href="register.html">Register</a>
+        <a class="cart-link" href="cart.html">Cart <span class="cart-badge" data-cart-count>0</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container auth-wrap">
+    <section class="panel">
+      <h1>Sign in</h1>
+      <p class="status-note">Log in to place orders and view your order history.</p>
+      <form id="login-form">
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" placeholder="ahmad@example.com" required>
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" placeholder="Enter password" required>
+        </div>
+        <button type="submit" class="btn btn-cart">Login</button>
+      </form>
+      <div id="login-msg" aria-live="polite"></div>
+      <p class="auth-switch">Don't have an account? <a href="register.html">Create one</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-bottom" style="border-top:none; margin-top:0;">&copy; 2026 FASTER &middot; Ahmad Akhtar (FA24-BCS-061)</p>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { apiFetch, initNavbar, saveAuth } from "./js/api.js";
+    initNavbar();
+
+    const form = document.getElementById("login-form");
+    const msg = document.getElementById("login-msg");
+    const nextPage = new URLSearchParams(window.location.search).get("next") || "index.html";
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      msg.innerHTML = "";
+      try {
+        const res = await apiFetch("/api/auth/login", {
+          method: "POST",
+          body: JSON.stringify({
+            email: form.elements.email.value.trim(),
+            password: form.elements.password.value,
+          }),
+        });
+        saveAuth(res.token, res.user);
+        window.location.href = nextPage;
+      } catch (err) {
+        msg.innerHTML = `<div class="alert alert-error">${err.message}</div>`;
+      }
+    });
+  </script>
+</body>
+</html>

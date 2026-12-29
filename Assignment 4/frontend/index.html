@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FASTER | Full-Stack E-Commerce Store</title>
+  <link rel="icon" type="image/x-icon" href="images/logo.jpeg">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-container">
+      <a class="brand" href="index.html">FASTER</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <ul>
+          <li><a class="active" href="index.html">Home</a></li>
+          <li><a href="#products">Shop</a></li>
+          <li><a href="cart.html">Cart &amp; Orders</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <span id="auth-actions" style="display:flex; gap:0.5rem; align-items:center;"></span>
+        <a class="cart-link" href="cart.html">Cart <span class="cart-badge" data-cart-count>0</span></a>
+        <button type="button" class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <h1>We Power Your Digital Lifestyle.</h1>
+        <p>Full-stack storefront powered by Node.js, Express, MongoDB, JWT authentication, and REST APIs.</p>
+      </div>
+    </section>
+
+    <section class="container products-section" id="products">
+      <div class="section-header">
+        <h2>Catalog</h2>
+        <input type="search" id="search-input" class="search-box" placeholder="Search accessories..." aria-label="Search products">
+      </div>
+      <div id="filter-chips" class="filter-chips"></div>
+      <p id="catalog-status" class="status-note">Loading products from API...</p>
+      <div id="product-grid" class="product-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2>FASTER</h2>
+          <p>Everyday tech accessories for your desk and bag. Free delivery over Rs. 5,000.</p>
+        </div>
+        <nav aria-label="Account links">
+          <h2>Account</h2>
+          <ul>
+            <li><a href="login.html">Login</a></li>
+            <li><a href="register.html">Register</a></li>
+            <li><a href="cart.html">Cart &amp; Orders</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2>Visit</h2>
+          <address>163 Main Street<br>Lahore, Pakistan<br>info@faster.com</address>
+        </div>
+      </div>
+      <p class="footer-bottom">&copy; 2026 FASTER &middot; Ahmad Akhtar (FA24-BCS-061)</p>
+    </div>
+  </footer>
+</body>
+</html>
