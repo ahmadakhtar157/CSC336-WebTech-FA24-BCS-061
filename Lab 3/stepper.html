@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Drill 1: Quantity Stepper | Lab 3</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="stepper.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="index.html">Lab 3 — DOM Drills</a>
+      <nav aria-label="Lab 3 navigation">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a class="active" href="stepper.html">1. Stepper</a></li>
+          <li><a href="search.html">2. Live Search</a></li>
+          <li><a href="email-validator.html">3. Email Validator</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1 class="page-title">Drill 1: Quantity Stepper</h1>
+    <p class="page-subtitle">Click + or &minus; to change the item quantity. The count can never drop below 1.</p>
+
+    <section class="card stepper-box" aria-labelledby="item-title">
+      <div class="stepper-product">
+        <div>
+          <h2 id="item-title" style="margin:0; font-size:1.2rem;">Headphone Gen 2</h2>
+          <p class="hint">Unit price: Rs. 3,499</p>
+        </div>
+        <strong>Rs. 3,499</strong>
+      </div>
+
+      <div>
+        <span class="field-label">Quantity</span>
+        <div class="stepper-controls" role="group" aria-label="Quantity selector">
+          <button type="button" id="dec-btn" class="stepper-btn" aria-label="Decrease quantity" disabled>&minus;</button>
+          <span id="qty-value" class="stepper-value" aria-live="polite">1</span>
+          <button type="button" id="inc-btn" class="stepper-btn" aria-label="Increase quantity">+</button>
+        </div>
+      </div>
+
+      <p class="stepper-meta">Subtotal: <strong id="subtotal">Rs. 3,499</strong></p>
+      <p id="stepper-note" class="hint">Minimum quantity reached (1).</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    &copy; 2026 Ahmad Akhtar (FA24-BCS-061) &middot; CSC336 Web Technologies &middot; Lab 3
+  </footer>
+</body>
+</html>

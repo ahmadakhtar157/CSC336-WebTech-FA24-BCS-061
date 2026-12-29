@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Drill 3: Real-Time Email Validator | Lab 3</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="email-validator.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="index.html">Lab 3 — DOM Drills</a>
+      <nav aria-label="Lab 3 navigation">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="stepper.html">1. Stepper</a></li>
+          <li><a href="search.html">2. Live Search</a></li>
+          <li><a class="active" href="email-validator.html">3. Email Validator</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1 class="page-title">Drill 3: Real-Time Email Validator</h1>
+    <p class="page-subtitle">Enter an email address to validate its format in real time using a regular expression.</p>
+
+    <section class="card validator-box" aria-label="Email validation">
+      <label class="field-label" for="email-input">Email address</label>
+      <input
+        type="email"
+        id="email-input"
+        class="text-input"
+        placeholder="e.g. ahmad@example.com"
+        autocomplete="off"
+      >
+      <div>
+        <p id="validation-msg" class="validation-msg" role="status" aria-live="polite"></p>
+      </div>
+      <p class="hint" style="margin-top: 1rem;">
+        Pattern checked: <code>/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/</code>
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    &copy; 2026 Ahmad Akhtar (FA24-BCS-061) &middot; CSC336 Web Technologies &middot; Lab 3
+  </footer>
+</body>
+</html>

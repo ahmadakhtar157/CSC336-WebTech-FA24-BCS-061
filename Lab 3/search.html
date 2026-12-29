@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Drill 2: Live Product Search | Lab 3</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="search.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="index.html">Lab 3 — DOM Drills</a>
+      <nav aria-label="Lab 3 navigation">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="stepper.html">1. Stepper</a></li>
+          <li><a class="active" href="search.html">2. Live Search</a></li>
+          <li><a href="email-validator.html">3. Email Validator</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1 class="page-title">Drill 2: Live Product Search</h1>
+    <p class="page-subtitle">Type to filter 10 FASTER products instantly with no page reload.</p>
+
+    <section class="card" aria-label="Product search">
+      <label class="field-label" for="search-input">Search products</label>
+      <input
+        type="search"
+        id="search-input"
+        class="text-input"
+        placeholder="e.g. Watch, Charger, Headphone..."
+        autocomplete="off"
+      >
+      <p id="search-status" class="search-status" aria-live="polite"></p>
+      <ul id="product-list" class="product-list"></ul>
+      <div id="empty-state" class="empty-state" hidden>No matching products found.</div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    &copy; 2026 Ahmad Akhtar (FA24-BCS-061) &middot; CSC336 Web Technologies &middot; Lab 3
+  </footer>
+</body>
+</html>
