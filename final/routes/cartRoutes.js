@@ -1,9 +1,70 @@
 const express = require('express');
 const mongoose = require('mongoose');
 const Product = require('../models/Product');
-const { MAX_QTY_PER_ITEM } = require('../config/constants');
+const {
+  MAX_QTY_PER_ITEM,
+  FREE_SHIPPING_THRESHOLD,
+  SHIPPING_FEE
+} = require('../config/constants');
 
 const router = express.Router();
+
+// GET /cart - Display shopping cart with products loaded in one $in query
+router.get('/', async (req, res, next) => {
+  try {
+    const cart = Array.isArray(req.session.cart) ? req.session.cart : [];
+
+    if (cart.length === 0) {
+      return res.render('cart', {
+        items: [],
+        subtotal: 0,
+        shipping: 0,
+        grandTotal: 0,
+        freeShippingThreshold: FREE_SHIPPING_THRESHOLD,
+        amountForFreeShipping: FREE_SHIPPING_THRESHOLD
+      });
+    }
+
+    const validIds = cart
+      .map((item) => item.productId)
+      .filter((id) => mongoose.Types.ObjectId.isValid(id));
+
+    const products = await Product.find({ _id: { $in: validIds } });
+    const productMap = new Map(products.map((p) => [String(p._id), p]));
+
+    const items = cart
+      .filter((entry) => productMap.has(entry.productId))
+      .map((entry) => {
+        const product = productMap.get(entry.productId);
+        const lineTotal = product.price * entry.qty;
+        return {
+          productId: String(product._id),
+          name: product.name,
+          image: product.image || '/images/1.jpg',
+          price: product.price,
+          stock: product.stock,
+          qty: entry.qty,
+          lineTotal
+        };
+      });
+
+    const subtotal = items.reduce((sum, item) => sum + item.lineTotal, 0);
+    const shipping = subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE;
+    const grandTotal = subtotal + shipping;
+    const amountForFreeShipping = Math.max(0, FREE_SHIPPING_THRESHOLD - subtotal);
+
+    res.render('cart', {
+      items,
+      subtotal,
+      shipping,
+      grandTotal,
+      freeShippingThreshold: FREE_SHIPPING_THRESHOLD,
+      amountForFreeShipping
+    });
+  } catch (err) {
+    next(err);
+  }
+});
 
 // Safe redirect back to the referring page on the same host
 function redirectBack(req, res) {
