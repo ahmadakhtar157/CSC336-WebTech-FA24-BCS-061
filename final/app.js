@@ -2,21 +2,59 @@ require('dotenv').config();
 const path = require('path');
 const express = require('express');
 const mongoose = require('mongoose');
+const session = require('express-session');
+const flash = require('connect-flash');
+
 const productRoutes = require('./routes/productRoutes');
+const cartRoutes = require('./routes/cartRoutes');
+const { MAX_QTY_PER_ITEM } = require('./config/constants');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 const MONGO_URI = process.env.MONGO_URI;
+const SESSION_SECRET = process.env.SESSION_SECRET;
+
+if (!SESSION_SECRET) {
+  console.error('Failed to start server: SESSION_SECRET is not set in .env');
+  process.exit(1);
+}
 
 // View engine setup
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
 
-// Static files (CSS, images)
+// Body parsing & static files
+app.use(express.urlencoded({ extended: false }));
 app.use(express.static(path.join(__dirname, 'public')));
+
+// Session and flash setup
+app.use(
+  session({
+    secret: SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+      httpOnly: true,
+      sameSite: 'lax',
+      maxAge: 60 * 60 * 1000 // 1 hour
+    }
+  })
+);
+app.use(flash());
+
+// Expose flash messages and config to templates
+app.use((req, res, next) => {
+  res.locals.flash = {
+    success: req.flash('success'),
+    error: req.flash('error')
+  };
+  res.locals.maxQty = MAX_QTY_PER_ITEM;
+  next();
+});
 
 // Routes
 app.use('/', productRoutes);
+app.use('/cart', cartRoutes);
 
 // Catch-all 404 handler
 app.use((req, res) => {

@@ -28,7 +28,11 @@
                   <a href="/products/<%= product._id %>"><%= product.name %></a>
                 </h3>
                 <p class="product-price">Rs. <%= Number(product.price).toFixed(2) %></p>
-                <a class="btn btn-cart" style="text-decoration: none;" href="/products/<%= product._id %>">View Product</a>
+                <form class="card-form" action="/cart/add/<%= product._id %>" method="POST">
+                  <button type="submit" class="btn btn-cart" <%= product.stock <= 0 ? 'disabled' : '' %>>
+                    <%= product.stock > 0 ? 'Add to Cart' : 'Out of Stock' %>
+                  </button>
+                </form>
               </div>
             </article>
           <% }) %>

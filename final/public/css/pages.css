@@ -93,3 +93,37 @@
 .btn:disabled:hover {
   background: #9aa5b4;
 }
+
+.qty-hint {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin: 0.75rem 0 0 0;
+}
+
+/* ===== Flash Messages ===== */
+
+.flash-container {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.flash-message {
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  font-weight: 500;
+  border: 1px solid transparent;
+}
+
+.flash-success {
+  background: #e6f4ea;
+  color: #137333;
+  border-color: #b7e1cd;
+}
+
+.flash-error {
+  background: #fce8e6;
+  color: #b3261e;
+  border-color: #f4c7c3;
+}
