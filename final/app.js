@@ -5,9 +5,10 @@ const mongoose = require('mongoose');
 const session = require('express-session');
 const flash = require('connect-flash');
 
+const requestLogger = require('./middleware/requestLogger');
+const cartLocals = require('./middleware/cartLocals');
 const productRoutes = require('./routes/productRoutes');
 const cartRoutes = require('./routes/cartRoutes');
-const { MAX_QTY_PER_ITEM } = require('./config/constants');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -18,6 +19,9 @@ if (!SESSION_SECRET) {
   console.error('Failed to start server: SESSION_SECRET is not set in .env');
   process.exit(1);
 }
+
+// Custom request logger (registered first to capture every request)
+app.use(requestLogger);
 
 // View engine setup
 app.set('view engine', 'ejs');
@@ -42,15 +46,8 @@ app.use(
 );
 app.use(flash());
 
-// Expose flash messages and config to templates
-app.use((req, res, next) => {
-  res.locals.flash = {
-    success: req.flash('success'),
-    error: req.flash('error')
-  };
-  res.locals.maxQty = MAX_QTY_PER_ITEM;
-  next();
-});
+// Custom middleware exposing cartCount and flash messages to every view
+app.use(cartLocals);
 
 // Routes
 app.use('/', productRoutes);
