@@ -5,6 +5,7 @@ const Product = require('./models/Product');
 // FA24-BCS-061 -> N = 61, P = (61 mod 5) + 8 = 9 products
 const products = [
   {
+    stubId: 'headphone-gen-2',
     name: 'Headphone Gen 2',
     price: 3499,
     category: 'Audio',
@@ -13,6 +14,7 @@ const products = [
     stock: 15
   },
   {
+    stubId: 'smart-watch',
     name: 'Smart Watch',
     price: 1899,
     category: 'Wearables',
@@ -21,6 +23,7 @@ const products = [
     stock: 12
   },
   {
+    stubId: 'headphone-gen-1',
     name: 'Headphone Gen 1',
     price: 8999,
     category: 'Audio',
@@ -29,6 +32,7 @@ const products = [
     stock: 8
   },
   {
+    stubId: 'wireless-mouse',
     name: 'Wireless Mouse',
     price: 1200,
     category: 'Peripherals',
@@ -37,6 +41,7 @@ const products = [
     stock: 20
   },
   {
+    stubId: 'smart-watch-gen-2',
     name: 'Smart Watch Gen 2',
     price: 12500,
     category: 'Wearables',
@@ -45,6 +50,7 @@ const products = [
     stock: 2
   },
   {
+    stubId: 'mechanical-keyboard',
     name: 'Mechanical Keyboard',
     price: 3200,
     category: 'Peripherals',
@@ -53,6 +59,7 @@ const products = [
     stock: 10
   },
   {
+    stubId: 'fast-charge-powerbank',
     name: 'Fast Charge Powerbank',
     price: 2500,
     category: 'Power & Charging',
@@ -61,6 +68,7 @@ const products = [
     stock: 18
   },
   {
+    stubId: 'portable-monitor',
     name: 'Portable Monitor',
     price: 14999,
     category: 'Displays',
@@ -69,6 +77,7 @@ const products = [
     stock: 0
   },
   {
+    stubId: 'studio-wireless-earbuds',
     name: 'Studio Wireless Earbuds',
     price: 4200,
     category: 'Audio',

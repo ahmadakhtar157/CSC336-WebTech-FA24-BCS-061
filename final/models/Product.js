@@ -2,6 +2,13 @@ const mongoose = require('mongoose');
 
 const productSchema = new mongoose.Schema(
   {
+    stubId: {
+      type: String,
+      required: true,
+      unique: true,
+      trim: true,
+      lowercase: true
+    },
     name: {
       type: String,
       required: true,

@@ -1,6 +1,6 @@
 # FASTER E-commerce Web Application (Lab Final)
 
-**Name:** Ahmad Akhtar  
+**Name:** Muhammad Ahmad Akhtar  
 **Roll No.:** FA24-BCS-061
 
 ## Personal Numbers
@@ -34,11 +34,11 @@
 
 ## Routes
 - `GET /` — Reads all products from MongoDB with `Product.find()` and renders the home page (`views/index.ejs`), or `"No products available"` if empty.
-- `GET /products/:id` — Validates the ID, loads the product with `Product.findById()`, and renders its detail page (`views/product.ejs`) or a styled 404 `"Product not found"` page.
+- `GET /products/:id` — Loads the product by `stubId` (with `Product.findById()` fallback for MongoDB ObjectIds) and renders its detail page (`views/product.ejs`) or a styled 404 `"Product not found"` page.
 - `GET /cart` — Loads all cart products in a single `$in` query, drops any deleted products with a flash notice, calculates subtotal/shipping/grand total on the server, and renders `views/cart.ejs`.
-- `POST /cart/add/:id` — Validates stock and quantity limits (max `Q = 4` and stock), updates `req.session.cart`, sets a flash message, and redirects back (PRG).
-- `POST /cart/update/:id` — Updates an item's cart quantity within limits (`Q = 4` and stock), or removes the item when quantity is `0` or less, then redirects to `/cart`.
-- `POST /cart/remove/:id` — Removes the specified item from `req.session.cart` and redirects to `/cart`.
+- `POST /cart/add/:id` — Accepts `stubId` (or ObjectId), validates stock and quantity limits (max `Q = 4` and stock), updates `req.session.cart`, sets a flash message, and redirects back (PRG).
+- `POST /cart/update/:id` — Updates an item's cart quantity by `stubId` (or ObjectId) within limits (`Q = 4` and stock), or removes the item when quantity is `0` or less, then redirects to `/cart`.
+- `POST /cart/remove/:id` — Removes the specified item by `stubId` (or ObjectId) from `req.session.cart` and redirects to `/cart`.
 - `POST /cart/clear` — Empties `req.session.cart` and redirects to `/cart`.
 - Catch-all `404` handler — Renders the styled `views/404.ejs` page for unknown routes.
 - Global `500` error handler — Logs errors server-side and renders the generic styled `views/500.ejs` page without technical details.
@@ -49,8 +49,8 @@
 - `package.json`, `package-lock.json` — Added dependencies (`express`, `ejs`, `mongoose`, `dotenv`, `express-session`, `connect-flash`) and `start`/`seed` scripts.
 - `app.js` — Express server entry point, MongoDB connection, session/flash setup, middleware, routes, 404, and 500 error handlers.
 - `config/constants.js` — Centralized roll-number constants (`P = 9`, `Q = 4`, `T = 6100`, `SHIPPING_FEE = 200`).
-- `models/Product.js` — Mongoose schema/model for `Product` with validation and timestamps.
-- `seed.js` — Idempotent seed script that clears existing products and inserts exactly `9` FASTER products.
+- `models/Product.js` — Mongoose schema/model for `Product` with unique `stubId`, validation, and timestamps.
+- `seed.js` — Idempotent seed script that clears existing products and inserts exactly `9` FASTER products with readable `stubId` values.
 - `routes/productRoutes.js` — Express Router for `GET /` and `GET /products/:id`.
 - `routes/cartRoutes.js` — Express Router for `GET /cart`, `POST /cart/add/:id`, `POST /cart/update/:id`, `POST /cart/remove/:id`, and `POST /cart/clear`.
 - `middleware/requestLogger.js` — Custom request logger printing method, URL, status code, and response time in ms after response finishes.

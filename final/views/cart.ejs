@@ -19,22 +19,22 @@
       <div class="cart-list">
         <% items.forEach((item) => { %>
           <article class="cart-item">
-            <a href="/products/<%= item.productId %>">
+            <a href="/products/<%= item.stubId %>">
               <img class="cart-item-image" src="<%= item.image %>" alt="<%= item.name %>" loading="lazy">
             </a>
 
             <div class="cart-item-info">
               <h2 class="cart-item-name">
-                <a href="/products/<%= item.productId %>"><%= item.name %></a>
+                <a href="/products/<%= item.stubId %>"><%= item.name %></a>
               </h2>
               <p class="cart-item-price">Unit price: Rs. <%= item.price.toFixed(2) %></p>
               <div class="cart-actions">
-                <form class="cart-qty-form" action="/cart/update/<%= item.productId %>" method="POST" novalidate>
-                  <label class="sr-only" for="qty-<%= item.productId %>">Qty</label>
+                <form class="cart-qty-form" action="/cart/update/<%= item.stubId %>" method="POST" novalidate>
+                  <label class="sr-only" for="qty-<%= item.stubId %>">Qty</label>
                   <input
                     class="cart-qty-input"
                     type="number"
-                    id="qty-<%= item.productId %>"
+                    id="qty-<%= item.stubId %>"
                     name="qty"
                     value="<%= item.qty %>"
                     aria-label="Quantity for <%= item.name %>"
@@ -42,7 +42,7 @@
                   <button type="submit" class="btn btn-secondary">Update</button>
                 </form>
 
-                <form action="/cart/remove/<%= item.productId %>" method="POST">
+                <form action="/cart/remove/<%= item.stubId %>" method="POST">
                   <button type="submit" class="btn btn-danger">Remove</button>
                 </form>
               </div>

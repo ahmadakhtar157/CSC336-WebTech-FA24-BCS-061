@@ -19,16 +19,16 @@
         <div class="product-grid">
           <% products.forEach((product) => { %>
             <article class="product-card">
-              <a href="/products/<%= product._id %>">
+              <a href="/products/<%= product.stubId %>">
                 <img src="<%= product.image || '/images/1.jpg' %>" alt="<%= product.name %>" loading="lazy">
               </a>
               <div class="card-details">
                 <p class="product-category"><%= product.category %></p>
                 <h3 class="product-name">
-                  <a href="/products/<%= product._id %>"><%= product.name %></a>
+                  <a href="/products/<%= product.stubId %>"><%= product.name %></a>
                 </h3>
                 <p class="product-price">Rs. <%= Number(product.price).toFixed(2) %></p>
-                <form class="card-form" action="/cart/add/<%= product._id %>" method="POST">
+                <form class="card-form" action="/cart/add/<%= product.stubId %>" method="POST">
                   <button type="submit" class="btn btn-cart" <%= product.stock <= 0 ? 'disabled' : '' %>>
                     <%= product.stock > 0 ? 'Add to Cart' : 'Out of Stock' %>
                   </button>

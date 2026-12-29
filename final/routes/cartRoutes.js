@@ -9,6 +9,24 @@ const {
 
 const router = express.Router();
 
+// Find a product by stubId first, falling back to MongoDB ObjectId
+async function findProductByParam(id) {
+  let product = await Product.findOne({ stubId: String(id).toLowerCase() });
+  if (!product && mongoose.Types.ObjectId.isValid(id)) {
+    product = await Product.findById(id);
+  }
+  return product;
+}
+
+// Match a cart entry by stubId or MongoDB productId
+function matchesCartEntry(entry, id) {
+  const normalized = String(id).toLowerCase();
+  return (
+    (entry.stubId && entry.stubId.toLowerCase() === normalized) ||
+    entry.productId === id
+  );
+}
+
 // Safe redirect back to the referring page on the same host
 function redirectBack(req, res) {
   const referrer = req.get('Referrer');
@@ -71,6 +89,7 @@ router.get('/', async (req, res, next) => {
       const lineTotal = product.price * entry.qty;
       return {
         productId: String(product._id),
+        stubId: product.stubId,
         name: product.name,
         image: product.image || '/images/1.jpg',
         price: product.price,
@@ -98,17 +117,11 @@ router.get('/', async (req, res, next) => {
   }
 });
 
-// POST /cart/add/:id - Add product to session cart
+// POST /cart/add/:id - Add product to session cart (uses stubId, supports ObjectId fallback)
 router.post('/add/:id', async (req, res, next) => {
   try {
-    const { id } = req.params;
+    const product = await findProductByParam(req.params.id);
 
-    if (!mongoose.Types.ObjectId.isValid(id)) {
-      req.flash('error', 'Product not found.');
-      return redirectBack(req, res);
-    }
-
-    const product = await Product.findById(id);
     if (!product) {
       req.flash('error', 'Product not found.');
       return redirectBack(req, res);
@@ -163,8 +176,13 @@ router.post('/add/:id', async (req, res, next) => {
 
     if (existingItem) {
       existingItem.qty = newQty;
+      existingItem.stubId = product.stubId;
     } else {
-      req.session.cart.push({ productId: String(product._id), qty: qtyToAdd });
+      req.session.cart.push({
+        productId: String(product._id),
+        stubId: product.stubId,
+        qty: qtyToAdd
+      });
     }
 
     req.flash('success', `${product.name} added to cart`);
@@ -179,7 +197,7 @@ router.post('/update/:id', async (req, res, next) => {
   try {
     const { id } = req.params;
     const cart = Array.isArray(req.session.cart) ? req.session.cart : [];
-    const existingItem = cart.find((item) => item.productId === id);
+    const existingItem = cart.find((item) => matchesCartEntry(item, id));
 
     if (!existingItem) {
       req.flash('error', 'Item is not in your cart.');
@@ -194,26 +212,20 @@ router.post('/update/:id', async (req, res, next) => {
 
     // Quantity of 0 or less removes the item
     if (newQty <= 0) {
-      req.session.cart = cart.filter((item) => item.productId !== id);
+      req.session.cart = cart.filter((item) => !matchesCartEntry(item, id));
       req.flash('success', 'Item removed from cart.');
       return res.redirect('/cart');
     }
 
-    if (!mongoose.Types.ObjectId.isValid(id)) {
-      req.session.cart = cart.filter((item) => item.productId !== id);
-      req.flash('error', 'Item was removed because it is no longer available.');
-      return res.redirect('/cart');
-    }
-
-    const product = await Product.findById(id);
+    const product = await findProductByParam(id);
     if (!product) {
-      req.session.cart = cart.filter((item) => item.productId !== id);
+      req.session.cart = cart.filter((item) => !matchesCartEntry(item, id));
       req.flash('error', 'Item was removed because it is no longer available.');
       return res.redirect('/cart');
     }
 
     if (product.stock <= 0) {
-      req.session.cart = cart.filter((item) => item.productId !== id);
+      req.session.cart = cart.filter((item) => !matchesCartEntry(item, id));
       req.flash('error', `${product.name} is out of stock and was removed from your cart.`);
       return res.redirect('/cart');
     }
@@ -243,6 +255,7 @@ router.post('/update/:id', async (req, res, next) => {
     }
 
     existingItem.qty = newQty;
+    existingItem.stubId = product.stubId;
     req.flash('success', `${product.name} quantity updated to ${newQty}.`);
     return res.redirect('/cart');
   } catch (err) {
@@ -254,7 +267,7 @@ router.post('/update/:id', async (req, res, next) => {
 router.post('/remove/:id', (req, res) => {
   const { id } = req.params;
   const cart = Array.isArray(req.session.cart) ? req.session.cart : [];
-  req.session.cart = cart.filter((item) => item.productId !== id);
+  req.session.cart = cart.filter((item) => !matchesCartEntry(item, id));
   req.flash('success', 'Item removed from cart.');
   return res.redirect('/cart');
 });

@@ -28,7 +28,7 @@
 
         <p><%= product.description %></p>
 
-        <form action="/cart/add/<%= product._id %>" method="POST" novalidate>
+        <form action="/cart/add/<%= product.stubId %>" method="POST" novalidate>
           <div class="qty-row">
             <div class="qty-group">
               <label for="qty">Quantity</label>
